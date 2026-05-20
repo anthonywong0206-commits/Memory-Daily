@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Moments Diary｜心情日記</title>
+  <meta name="description" content="一個用來記錄事件、心情、相片及分享回憶的日記網站。" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="hero">
+    <nav>
+      <div class="brand">🌙 Moments Diary</div>
+      <button id="themeToggle" class="ghost-btn">切換模式</button>
+    </nav>
+
+    <section class="hero-content">
+      <div>
+        <p class="eyebrow">Your private memory space</p>
+        <h1>把每天的事件、心情和相片，溫柔地收藏起來。</h1>
+        <p class="subtitle">記錄生活、整理情緒、保存相片，並將想分享的回憶傳給朋友。</p>
+        <div class="hero-actions">
+          <a href="#write" class="primary-btn">開始寫日記</a>
+          <a href="#timeline" class="secondary-btn">查看回憶</a>
+        </div>
+      </div>
+      <div class="floating-card">
+        <span>今日心情</span>
+        <strong>Peaceful 🌿</strong>
+        <p>「今天也有值得記住的小事。」</p>
+      </div>
+    </section>
+  </header>
+
+  <main>
+    <section class="features">
+      <article>📝 <strong>事件紀錄</strong><span>記下今天發生的事</span></article>
+      <article>😊 <strong>心情追蹤</strong><span>用 emoji 表達情緒</span></article>
+      <article>📷 <strong>相片回憶</strong><span>上載照片建立回憶卡</span></article>
+      <article>🔗 <strong>朋友分享</strong><span>一鍵產生分享文字</span></article>
+    </section>
+
+    <section id="write" class="panel write-panel">
+      <div class="section-title">
+        <p>New Entry</p>
+        <h2>寫下今天</h2>
+      </div>
+
+      <form id="diaryForm">
+        <div class="form-grid">
+          <label>標題
+            <input id="title" type="text" placeholder="例如：在海邊散步的一天" required />
+          </label>
+          <label>日期
+            <input id="date" type="date" required />
+          </label>
+          <label>心情
+            <select id="mood">
+              <option value="開心 😊">開心 😊</option>
+              <option value="平靜 🌿">平靜 🌿</option>
+              <option value="疲倦 😴">疲倦 😴</option>
+              <option value="焦慮 🌧️">焦慮 🌧️</option>
+              <option value="感恩 ✨">感恩 ✨</option>
+              <option value="難過 💙">難過 💙</option>
+            </select>
+          </label>
+          <label>天氣
+            <select id="weather">
+              <option value="晴天 ☀️">晴天 ☀️</option>
+              <option value="陰天 ☁️">陰天 ☁️</option>
+              <option value="雨天 🌧️">雨天 🌧️</option>
+              <option value="微風 🍃">微風 🍃</option>
+            </select>
+          </label>
+        </div>
+
+        <label>日記內容
+          <textarea id="content" rows="7" placeholder="今天發生了什麼？你有什麼感受？" required></textarea>
+        </label>
+
+        <label>相片
+          <input id="photo" type="file" accept="image/*" />
+        </label>
+
+        <label>分享設定
+          <select id="privacy">
+            <option value="私人收藏 🔒">私人收藏 🔒</option>
+            <option value="朋友可見 👥">朋友可見 👥</option>
+            <option value="公開分享 🌍">公開分享 🌍</option>
+          </select>
+        </label>
+
+        <button class="primary-btn full" type="submit">儲存日記</button>
+      </form>
+    </section>
+
+    <section id="timeline" class="panel">
+      <div class="section-title">
+        <p>Timeline</p>
+        <h2>我的回憶</h2>
+      </div>
+      <div id="entries" class="entries"></div>
+    </section>
+  </main>
+
+  <template id="entryTemplate">
+    <article class="entry-card">
+      <img class="entry-image" alt="日記相片" />
+      <div class="entry-body">
+        <div class="entry-meta"></div>
+        <h3></h3>
+        <p class="entry-text"></p>
+        <div class="entry-footer">
+          <span class="privacy"></span>
+          <button class="share-btn">分享</button>
+          <button class="delete-btn">刪除</button>
+        </div>
+      </div>
+    </article>
+  </template>
+
+  <footer>
+    <p>Made with 💛 for your memories.</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
